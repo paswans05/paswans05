@@ -1,59 +1,41 @@
+import type { Metadata } from "next";
 import "/public/assets/css/vendors/bootstrap.min.css";
 import "/public/assets/css/vendors/swiper-bundle.min.css";
 import "/public/assets/css/vendors/carouselTicker.css";
 import "/public/assets/css/vendors/magnific-popup.css";
 import "/public/assets/fonts/remixicon/remixicon.css";
 import "/public/assets/css/main.css";
-
-import type { Metadata } from "next";
-import { Urbanist, Playfair_Display, DM_Mono } from "next/font/google";
-
-const urbanist = Urbanist({
-  weight: ["300", "400", "500", "600", "700"],
-  subsets: ["latin"],
-  variable: "--urbanist",
-  display: "swap",
-});
-const playfair_display = Playfair_Display({
-  weight: ["400", "500", "600", "700"],
-  subsets: ["latin"],
-  variable: "--playfair",
-  display: "swap",
-});
-const dmMono = DM_Mono({
-  weight: ["300", "400", "500"],
-  subsets: ["latin"],
-  variable: "--dmMono",
-  display: "swap",
-});
+import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Sanjay Paswan | Frontend Engineer | React & Next.js Developer",
+  metadataBase: new URL("https://sanjay-paswan.vercel.app"),
+  title: "Sanjay Paswan — Software Engineer & Full-Stack Developer",
   description:
-    "Frontend Engineer with 4+ years of experience building modern web applications, SaaS platforms, mobile apps, and AI-powered products using React, Next.js, Flutter, Laravel, and TypeScript.",
+    "I build modern web applications, developer tools, and AI-powered products. Software Engineer & Full-Stack Developer based in India.",
   keywords: [
     "Sanjay Paswan",
-    "Frontend Engineer",
-    "React Developer",
-    "Next.js Developer",
+    "Software Engineer",
+    "Full-Stack Developer",
+    "React",
+    "Next.js",
     "TypeScript",
-    "Flutter",
+    "Developer Tools",
+    "AI",
     "Laravel",
-    "SaaS Development",
-    "Product Builder",
   ],
+  alternates: { canonical: "/" },
   openGraph: {
-    title: "Sanjay Paswan | Frontend Engineer | React & Next.js Developer",
+    title: "Sanjay Paswan — Software Engineer & Full-Stack Developer",
     description:
-      "Frontend Engineer with 4+ years of experience building modern web applications, SaaS platforms, mobile apps, and AI-powered products using React, Next.js, Flutter, Laravel, and TypeScript.",
+      "I build modern web applications, developer tools, and AI-powered products.",
     type: "website",
     locale: "en_US",
+    url: "https://sanjay-paswan.vercel.app",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Sanjay Paswan | Frontend Engineer | React & Next.js Developer",
-    description:
-      "Frontend Engineer with 4+ years of experience building modern web applications, SaaS platforms, mobile apps, and AI-powered products using React, Next.js, Flutter, Laravel, and TypeScript.",
+    title: "Sanjay Paswan — Software Engineer & Full-Stack Developer",
+    description: "I build modern web applications, developer tools, and AI-powered products.",
   },
 };
 
@@ -61,23 +43,27 @@ const structuredData = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: "Sanjay Paswan",
-  jobTitle: "Frontend Engineer",
-  description:
-    "Frontend Engineer with 4+ years of experience building scalable web applications, SaaS platforms, mobile apps, and startup products.",
+  url: "https://sanjay-paswan.vercel.app",
+  jobTitle: "Software Engineer & Full-Stack Developer",
+  description: "Software Engineer and Full-Stack Developer based in India.",
+  address: { "@type": "PostalAddress", addressCountry: "IN" },
   email: "mailto:paswans05@gmail.com",
   sameAs: [
     "https://github.com/paswans05",
-    "https://www.linkedin.com/in/unofficialsanju",
+    "https://www.linkedin.com/in/unofficialsanju/",
   ],
   knowsAbout: [
     "React.js",
     "Next.js",
+    "JavaScript",
     "TypeScript",
-    "Flutter",
+    "Redux",
+    "PHP",
     "Laravel",
-    "Node.js",
+    "MySQL",
+    "MongoDB",
     "REST APIs",
-    "Product Development",
+    "AI integrations",
   ],
 };
 
@@ -87,10 +73,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" data-bs-theme="dark">
-      <body
-        className={`${urbanist.variable} ${playfair_display.variable} ${dmMono.variable}`}
-      >
+    <html lang="en" data-theme="light" suppressHydrationWarning>
+      <body>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}

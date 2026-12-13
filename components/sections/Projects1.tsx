@@ -1,9 +1,6 @@
 
 import Link from "next/link"
-import dynamic from 'next/dynamic'
-const PortfolioFilter = dynamic(() => import('../elements/PortfolioFilter'), {
-	ssr: false,
-})
+import PortfolioFilter from "../elements/PortfolioFilterNoSSR"
 
 export default function Projects1() {
 	return (
