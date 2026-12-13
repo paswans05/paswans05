@@ -62,6 +62,13 @@ export default function SettingsApp({ settings, onChange }: SettingsAppProps) {
             </div>
           </section>
           <section className="settings-group">
+            <h3>Liquid Glass</h3>
+            <div className="setting-choices setting-choices--themes">
+              <SettingChoice label="Clear" active={settings.glassStyle === "clear"} value="clear" onSelect={(value) => update("glassStyle", value)} />
+              <SettingChoice label="Tinted" active={settings.glassStyle === "tinted"} value="tinted" onSelect={(value) => update("glassStyle", value)} />
+            </div>
+          </section>
+          <section className="settings-group">
             <h3>Accent colour</h3>
             <div className="accent-choices">
               {(["blue", "purple", "orange"] as const).map((accent) => (
@@ -75,7 +82,7 @@ export default function SettingsApp({ settings, onChange }: SettingsAppProps) {
             <h3>Wallpaper</h3>
             <div className="wallpaper-choices">
               {(["golden-gate", "paper", "midnight"] as const).map((wallpaper) => (
-                <button type="button" key={wallpaper} className={`wallpaper-choice wallpaper-choice--${wallpaper}${settings.wallpaper === wallpaper ? " is-current" : ""}`} onClick={() => update("wallpaper", wallpaper)} aria-label={`${wallpaper} wallpaper`} aria-pressed={settings.wallpaper === wallpaper}><span>{settings.wallpaper === wallpaper && <Check size={14} />}</span><small>{wallpaper === "golden-gate" ? "Golden Gate" : wallpaper === "paper" ? "Coast" : "Midnight"}</small></button>
+                <button type="button" key={wallpaper} className={`wallpaper-choice wallpaper-choice--${wallpaper}${settings.wallpaper === wallpaper ? " is-current" : ""}`} onClick={() => update("wallpaper", wallpaper)} aria-label={`${wallpaper === "golden-gate" ? "Golden Gate" : wallpaper === "paper" ? "Golden Gate Sunset" : "Golden Gate Night"} wallpaper`} aria-pressed={settings.wallpaper === wallpaper}><span>{settings.wallpaper === wallpaper && <Check size={14} />}</span><small>{wallpaper === "golden-gate" ? "Golden Gate" : wallpaper === "paper" ? "Sunset" : "Night"}</small></button>
               ))}
             </div>
           </section>
@@ -123,7 +130,7 @@ export default function SettingsApp({ settings, onChange }: SettingsAppProps) {
           <h2>About This Mac</h2>
           <div className="about-computer">
             <span className="about-computer-icon"><Monitor size={38} /></span>
-            <div><strong>Sanjay&apos;s Portfolio</strong><small>Personal desktop experience</small></div>
+            <div><strong>MacBook Pro</strong><small>macOS 27 Golden Gate · Personal desktop</small></div>
           </div>
           <section className="settings-group">
             <div className="setting-row"><span>Owner</span><strong>Sanjay Paswan</strong></div>

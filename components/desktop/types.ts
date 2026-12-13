@@ -17,6 +17,7 @@ export type DesktopSettings = {
   theme: "system" | "light" | "dark";
   accent: "orange" | "purple" | "blue";
   wallpaper: "golden-gate" | "midnight" | "paper";
+  glassStyle: "clear" | "tinted";
   dockVisible: boolean;
   dockSize: "small" | "medium" | "large";
   dockMagnification: boolean;

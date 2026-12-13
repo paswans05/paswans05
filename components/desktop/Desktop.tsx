@@ -29,6 +29,7 @@ const DEFAULT_SETTINGS: DesktopSettings = {
   theme: "system",
   accent: "blue",
   wallpaper: "golden-gate",
+  glassStyle: "clear",
   dockVisible: true,
   dockSize: "medium",
   dockMagnification: true,
@@ -66,6 +67,7 @@ function readSettings(): DesktopSettings {
       : saved.wallpaper === "midnight" || saved.wallpaper === "aubergine"
         ? "midnight"
         : "golden-gate",
+    glassStyle: saved.glassStyle === "tinted" ? "tinted" : "clear",
     dockVisible: saved.dockVisible !== false,
     dockSize: saved.dockSize === "small" || saved.dockSize === "large" ? saved.dockSize : "medium",
     dockMagnification: saved.dockMagnification !== false,
@@ -319,13 +321,89 @@ export default function Desktop() {
       data-theme-preference={settings.theme}
       data-accent={settings.accent}
       data-wallpaper={settings.wallpaper}
+      data-glass-style={settings.glassStyle}
       data-dock-visible={settings.dockVisible}
       data-dock-size={settings.dockSize}
       data-dock-magnification={settings.dockMagnification}
       data-transparency={settings.transparency}
       data-animations={animationsEnabled}
     >
-      <div className="desktop-wallpaper" aria-hidden="true" />
+      <div className="desktop-wallpaper" aria-hidden="true">
+        {settings.wallpaper === "golden-gate" && (
+          <svg className="wallpaper-svg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+            <defs>
+              <linearGradient id="gg-base-light" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stopColor="#f5efe6" />
+                <stop offset="50%" stopColor="#e5dccb" />
+                <stop offset="100%" stopColor="#c9ccd3" />
+              </linearGradient>
+              <linearGradient id="gg-fold-1-light" x1="0%" y1="10%" x2="90%" y2="90%">
+                <stop offset="0%" stopColor="#e8c794" />
+                <stop offset="55%" stopColor="#eadbc3" />
+                <stop offset="100%" stopColor="#f7f5f0" />
+              </linearGradient>
+              <linearGradient id="gg-fold-2-light" x1="15%" y1="0%" x2="85%" y2="100%">
+                <stop offset="0%" stopColor="#d9b37c" />
+                <stop offset="48%" stopColor="#e5d7c1" />
+                <stop offset="100%" stopColor="#d5d8de" />
+              </linearGradient>
+              <linearGradient id="gg-fold-3-light" x1="20%" y1="0%" x2="100%" y2="85%">
+                <stop offset="0%" stopColor="#f6f4ef" />
+                <stop offset="60%" stopColor="#dcdde2" />
+                <stop offset="100%" stopColor="#b8bec8" />
+              </linearGradient>
+              <linearGradient id="gg-base-dark" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stopColor="#090b12" />
+                <stop offset="50%" stopColor="#161b2e" />
+                <stop offset="100%" stopColor="#232942" />
+              </linearGradient>
+              <linearGradient id="gg-fold-1-dark" x1="0%" y1="10%" x2="90%" y2="90%">
+                <stop offset="0%" stopColor="#2a3566" />
+                <stop offset="55%" stopColor="#1b213a" />
+                <stop offset="100%" stopColor="#0e111c" />
+              </linearGradient>
+              <linearGradient id="gg-fold-2-dark" x1="15%" y1="0%" x2="85%" y2="100%">
+                <stop offset="0%" stopColor="#37437a" />
+                <stop offset="50%" stopColor="#20263c" />
+                <stop offset="100%" stopColor="#131620" />
+              </linearGradient>
+              <linearGradient id="gg-fold-3-dark" x1="20%" y1="0%" x2="100%" y2="85%">
+                <stop offset="0%" stopColor="#282d3d" />
+                <stop offset="60%" stopColor="#191c26" />
+                <stop offset="100%" stopColor="#0b0d13" />
+              </linearGradient>
+              <filter id="gg-shadow" x="-15%" y="-15%" width="130%" height="130%">
+                <feDropShadow dx="-18" dy="22" stdDeviation="34" floodColor="#000000" floodOpacity="0.22" />
+              </filter>
+              <filter id="gg-shadow-dark" x="-15%" y="-15%" width="130%" height="130%">
+                <feDropShadow dx="-18" dy="24" stdDeviation="38" floodColor="#000000" floodOpacity="0.65" />
+              </filter>
+            </defs>
+            <rect width="1920" height="1080" fill={resolvedTheme === "dark" ? "url(#gg-base-dark)" : "url(#gg-base-light)"} />
+            <path
+              d="M -120 -80 C 420 120, 760 560, 660 1160 L -120 1160 Z"
+              fill={resolvedTheme === "dark" ? "url(#gg-fold-1-dark)" : "url(#gg-fold-1-light)"}
+              filter={resolvedTheme === "dark" ? "url(#gg-shadow-dark)" : "url(#gg-shadow)"}
+            />
+            <path
+              d="M 280 -100 C 860 80, 1180 540, 960 1180 L 1980 1180 L 1980 -100 Z"
+              fill={resolvedTheme === "dark" ? "url(#gg-fold-2-dark)" : "url(#gg-fold-2-light)"}
+              filter={resolvedTheme === "dark" ? "url(#gg-shadow-dark)" : "url(#gg-shadow)"}
+            />
+            <path
+              d="M 760 -120 C 1220 180, 1460 640, 1180 1180 L 2040 1180 L 2040 -120 Z"
+              fill={resolvedTheme === "dark" ? "url(#gg-fold-3-dark)" : "url(#gg-fold-3-light)"}
+              filter={resolvedTheme === "dark" ? "url(#gg-shadow-dark)" : "url(#gg-shadow)"}
+            />
+            <path
+              d="M -80 680 C 420 520, 980 720, 1420 1160 L -80 1160 Z"
+              fill={resolvedTheme === "dark" ? "url(#gg-fold-1-dark)" : "url(#gg-fold-1-light)"}
+              opacity="0.72"
+              filter={resolvedTheme === "dark" ? "url(#gg-shadow-dark)" : "url(#gg-shadow)"}
+            />
+          </svg>
+        )}
+      </div>
       <main className="desktop-workspace" ref={desktopRef}>
         <MenuBar
           currentApp={currentApp}

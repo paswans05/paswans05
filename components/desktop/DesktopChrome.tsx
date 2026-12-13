@@ -9,19 +9,13 @@ import {
   ChevronDown,
   Code2,
   CodeXml,
-  Command,
-  Compass,
   FileText,
-  FolderOpen,
-  Grid2X2,
   Mail,
   Moon,
   Search,
   Settings,
-  SlidersHorizontal,
+  Sparkles,
   Sun,
-  Terminal,
-  Trash2,
   UserRound,
   Volume2,
   Wifi,
@@ -39,16 +33,16 @@ import type {
 
 export const APP_INFO: Record<AppId, { title: string; subtitle: string; icon: LucideIcon; group: string }> = {
   home: { title: "About Me", subtitle: "Sanjay Paswan", icon: UserRound, group: "Personal" },
-  files: { title: "Finder", subtitle: "Projects & files", icon: FolderOpen, group: "Productivity" },
-  terminal: { title: "Terminal", subtitle: "Developer command line", icon: Terminal, group: "Development" },
-  firefox: { title: "Safari", subtitle: "Portfolio bookmarks", icon: Compass, group: "Internet" },
+  files: { title: "Finder", subtitle: "Projects & files", icon: BriefcaseBusiness, group: "Productivity" },
+  terminal: { title: "Terminal", subtitle: "Developer command line", icon: Code2, group: "Development" },
+  firefox: { title: "Safari", subtitle: "Portfolio bookmarks", icon: Sparkles, group: "Internet" },
   vscode: { title: "Visual Studio Code", subtitle: "Skills & technologies", icon: Code2, group: "Development" },
   github: { title: "GitHub", subtitle: "Public repositories", icon: CodeXml, group: "Development" },
   resume: { title: "Preview", subtitle: "Résumé document", icon: FileText, group: "Productivity" },
   software: { title: "Projects", subtitle: "Selected work", icon: BriefcaseBusiness, group: "Development" },
   settings: { title: "System Settings", subtitle: "Desktop preferences", icon: Settings, group: "System" },
   mail: { title: "Mail", subtitle: "Get in touch", icon: Mail, group: "Personal" },
-  trash: { title: "Trash", subtitle: "Archived experiments", icon: Trash2, group: "System" },
+  trash: { title: "Trash", subtitle: "Archived experiments", icon: Sparkles, group: "System" },
 };
 
 export const DOCK_APPS: AppId[] = [
@@ -76,9 +70,116 @@ function normalizeSearch(value: string) {
   return value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 }
 
+function AppleLogo() {
+  return (
+    <svg width="14" height="17" viewBox="0 0 170 204" fill="currentColor" aria-hidden="true">
+      <path d="M150.37 130.25c-2.45 5.66-5.35 10.87-8.71 15.66-4.58 6.53-8.33 11.05-11.22 13.56-4.48 4.12-9.28 6.23-14.42 6.35-3.69 0-8.14-1.05-13.32-3.18-5.19-2.12-9.97-3.17-14.34-3.17-4.58 0-9.49 1.05-14.75 3.17-5.26 2.13-9.5 3.24-12.74 3.35-4.35.13-9.13-1.9-14.34-6.08-3.69-3.03-7.61-7.79-11.75-14.27-5.04-7.79-9.19-16.82-12.46-27.1C18.8 107.47 17.16 97.6 17.16 88.24c0-10.75 2.75-19.72 8.26-26.91 5.51-7.19 12.49-10.91 20.94-11.16 4.13 0 9.07 1.36 14.84 4.07 5.76 2.72 9.48 4.13 11.15 4.24 1.34-.11 5.47-1.69 12.39-4.74 6.92-3.05 12.75-4.33 17.49-3.83 13.06 1.06 22.87 6.21 29.43 15.46-11.67 7.08-17.44 16.96-17.32 29.65.11 9.91 3.74 18.14 10.88 24.69 4.53 4.24 9.75 7.03 15.66 8.37-1.26 3.78-2.69 7.45-4.3 11.01zM119.22 31.83c0 7.79-2.85 15.07-8.54 21.84-6.86 8.01-15.16 12.63-24.16 11.9-.12-.95-.18-1.96-.18-3.03 0-7.47 3.24-15.48 9.01-22.02 2.88-3.3 6.53-6.05 10.95-8.24 4.41-2.18 8.59-3.39 12.53-3.61.26 1.06.39 2.11.39 3.16z" />
+    </svg>
+  );
+}
+
+function ControlCenterIcon() {
+  return (
+    <svg width="15" height="15" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+      <rect x="2" y="3" width="14" height="5" rx="2.5" stroke="currentColor" strokeWidth="1.4" />
+      <circle cx="11.5" cy="5.5" r="1.5" fill="currentColor" />
+      <rect x="2" y="10" width="14" height="5" rx="2.5" stroke="currentColor" strokeWidth="1.4" />
+      <circle cx="6.5" cy="12.5" r="1.5" fill="currentColor" />
+    </svg>
+  );
+}
+
+function FinderGlyph() {
+  return (
+    <svg viewBox="0 0 40 40" className="app-glyph" aria-hidden="true">
+      <defs>
+        <linearGradient id="finder-left" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="#65b8ff" />
+          <stop offset="100%" stopColor="#1b74e4" />
+        </linearGradient>
+        <linearGradient id="finder-right" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="#f3f8ff" />
+          <stop offset="100%" stopColor="#cfe3fc" />
+        </linearGradient>
+      </defs>
+      <rect width="40" height="40" rx="9" fill="url(#finder-right)" />
+      <path d="M0 9C0 4.03 4.03 0 9 0h12.2c-2.6 8.3-3.5 15.6-2.4 22.8h3.4c-.6 5.6.3 11.4 2.4 17.2H9c-4.97 0-9-4.03-9-9V9z" fill="url(#finder-left)" />
+      <path d="M12.5 11.5v4.2M27.5 11.5v4.2" stroke="#16325b" strokeWidth="2.3" strokeLinecap="round" />
+      <path d="M10.5 25.5c5.8 4.4 13.2 4.4 19 0" fill="none" stroke="#16325b" strokeWidth="2.2" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+function SafariGlyph() {
+  return (
+    <svg viewBox="0 0 40 40" className="app-glyph" aria-hidden="true">
+      <defs>
+        <linearGradient id="safari-bg" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="#5cc9ff" />
+          <stop offset="100%" stopColor="#1670e8" />
+        </linearGradient>
+      </defs>
+      <rect width="40" height="40" rx="9" fill="url(#safari-bg)" />
+      <circle cx="20" cy="20" r="14.5" fill="none" stroke="rgba(255,255,255,0.88)" strokeWidth="1.6" />
+      <polygon points="20,20 28.5,11.5 22.8,22.8" fill="#ff453a" />
+      <polygon points="20,20 11.5,28.5 17.2,17.2" fill="#ffffff" />
+      <circle cx="20" cy="20" r="1.5" fill="#d1d5db" />
+    </svg>
+  );
+}
+
+function TerminalGlyph() {
+  return (
+    <svg viewBox="0 0 40 40" className="app-glyph" aria-hidden="true">
+      <rect width="40" height="40" rx="9" fill="#1e1f24" />
+      <rect x="4" y="6" width="32" height="28" rx="5" fill="#2c2d34" stroke="rgba(255,255,255,0.16)" strokeWidth="1" />
+      <path d="M10.5 15.5l5.5 4.2-5.5 4.2" fill="none" stroke="#ffffff" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M18.5 24h7" stroke="#6ee7b7" strokeWidth="2.4" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+function TrashGlyph() {
+  return (
+    <svg viewBox="0 0 40 40" className="app-glyph" aria-hidden="true">
+      <defs>
+        <linearGradient id="trash-body" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stopColor="#d7dbe2" />
+          <stop offset="50%" stopColor="#f5f6f9" />
+          <stop offset="100%" stopColor="#b8bec8" />
+        </linearGradient>
+      </defs>
+      <path d="M10 11h20l-2 22c-.2 1.8-1.6 3-3.4 3h-9.2c-1.8 0-3.2-1.2-3.4-3L10 11z" fill="url(#trash-body)" stroke="#8b929e" strokeWidth="1.2" />
+      <ellipse cx="20" cy="11" rx="10.5" ry="2.6" fill="#eceef2" stroke="#8b929e" strokeWidth="1.2" />
+      <path d="M15 16v14M20 16v14M25 16v14" stroke="#9aa1ad" strokeWidth="1.2" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+function LaunchpadGlyph() {
+  return (
+    <svg viewBox="0 0 40 40" className="app-glyph" aria-hidden="true">
+      <rect width="40" height="40" rx="9" fill="rgba(255,255,255,0.18)" />
+      <rect x="8" y="8" width="6.5" height="6.5" rx="2" fill="#ff5f57" />
+      <rect x="16.75" y="8" width="6.5" height="6.5" rx="2" fill="#febc2e" />
+      <rect x="25.5" y="8" width="6.5" height="6.5" rx="2" fill="#28c840" />
+      <rect x="8" y="16.75" width="6.5" height="6.5" rx="2" fill="#38bdf8" />
+      <rect x="16.75" y="16.75" width="6.5" height="6.5" rx="2" fill="#818cf8" />
+      <rect x="25.5" y="16.75" width="6.5" height="6.5" rx="2" fill="#f472b6" />
+      <rect x="8" y="25.5" width="6.5" height="6.5" rx="2" fill="#fb923c" />
+      <rect x="16.75" y="25.5" width="6.5" height="6.5" rx="2" fill="#2dd4bf" />
+      <rect x="25.5" y="25.5" width="6.5" height="6.5" rx="2" fill="#e2e8f0" />
+    </svg>
+  );
+}
+
 export function AppIcon({ id, size = 21 }: { id: AppId; size?: number }) {
+  if (id === "files") return <span className="app-icon app-icon--files app-icon--svg" aria-hidden="true"><FinderGlyph /></span>;
+  if (id === "firefox") return <span className="app-icon app-icon--firefox app-icon--svg" aria-hidden="true"><SafariGlyph /></span>;
+  if (id === "terminal") return <span className="app-icon app-icon--terminal app-icon--svg" aria-hidden="true"><TerminalGlyph /></span>;
+  if (id === "trash") return <span className="app-icon app-icon--trash app-icon--svg" aria-hidden="true"><TrashGlyph /></span>;
   const Icon = APP_INFO[id].icon;
-  return <span className={`app-icon app-icon--${id}`} aria-hidden="true"><Icon size={size} strokeWidth={1.7} /></span>;
+  return <span className={`app-icon app-icon--${id}`} aria-hidden="true"><Icon size={size} strokeWidth={1.85} /></span>;
 }
 
 export function DesktopIcons({ onLaunch }: { onLaunch: (id: AppId) => void }) {
@@ -125,10 +226,27 @@ export function ApplicationDock({
   onOpenLauncher: () => void;
   settings: DesktopSettings;
 }) {
-  const dockedApps = [
-    ...DOCK_APPS,
-    "trash" as const,
-  ];
+  const mainApps = DOCK_APPS.filter((id) => id !== "files");
+  const renderDockApp = (id: AppId) => {
+    const info = APP_INFO[id];
+    const appWindow = windows.find((item) => item.id === id);
+    const running = Boolean(appWindow && !appWindow.minimized);
+    return (
+      <button
+        type="button"
+        className={`dock-item${running ? " is-running" : ""}${activeId === id && running ? " is-active" : ""}${id === "trash" ? " dock-trash" : ""}`}
+        key={id}
+        data-tooltip={info.title}
+        onClick={() => onLaunch(id)}
+        aria-label={`Open ${info.title}`}
+        aria-pressed={activeId === id && running}
+      >
+        <AppIcon id={id} size={23} />
+        {running && <span className="dock-running-dot" />}
+      </button>
+    );
+  };
+
   return (
     <nav
       className={`mac-dock dock-bottom${settings.dockVisible ? "" : " dock-hidden"}`}
@@ -137,28 +255,12 @@ export function ApplicationDock({
       data-transparency={settings.transparency}
       aria-label="Application dock"
     >
-      {dockedApps.map((id) => {
-        const info = APP_INFO[id];
-        const appWindow = windows.find((item) => item.id === id);
-        const running = Boolean(appWindow && !appWindow.minimized);
-        return (
-          <button
-            type="button"
-            className={`dock-item${running ? " is-running" : ""}${activeId === id && running ? " is-active" : ""}${id === "trash" ? " dock-trash" : ""}`}
-            key={id}
-            data-tooltip={info.title}
-            onClick={() => onLaunch(id)}
-            aria-label={`Open ${info.title}`}
-            aria-pressed={activeId === id && running}
-          >
-            <AppIcon id={id} size={23} />
-            {running && <span className="dock-running-dot" />}
-          </button>
-        );
-      })}
-      <button className="dock-launcher" type="button" onClick={onOpenLauncher} aria-label="Open Launchpad" data-tooltip="Launchpad">
-        <Grid2X2 size={19} />
+      {renderDockApp("files")}
+      <button className="dock-launcher" type="button" onClick={onOpenLauncher} aria-label="Open Apps" data-tooltip="Apps">
+        <span className="app-icon app-icon--svg"><LaunchpadGlyph /></span>
       </button>
+      {mainApps.map(renderDockApp)}
+      {renderDockApp("trash")}
     </nav>
   );
 }
@@ -237,6 +339,11 @@ function QuickSettingsPopover({
           <span><strong>Appearance</strong><small>{resolvedTheme === "light" ? "Light" : "Dark"}</small></span>
           <ChevronDown size={13} />
         </button>
+        <button type="button" onClick={() => onSettingsChange({ ...settings, glassStyle: settings.glassStyle === "clear" ? "tinted" : "clear" })}>
+          <Sparkles size={17} />
+          <span><strong>Liquid Glass</strong><small>{settings.glassStyle === "clear" ? "Clear" : "Tinted"}</small></span>
+          <ChevronDown size={13} />
+        </button>
         <button type="button" className={settings.focusMode ? "is-enabled" : ""} aria-pressed={settings.focusMode} onClick={() => onSettingsChange({ ...settings, focusMode: !settings.focusMode })}>
           <Moon size={17} /><span><strong>Focus</strong><small>{settings.focusMode ? "On" : "Off"}</small></span>
           <span className={`toggle-switch${settings.focusMode ? " is-on" : ""}`} />
@@ -249,7 +356,7 @@ function QuickSettingsPopover({
       <div className="control-center-wallpapers">
         <strong>Wallpaper</strong>
         <div>{(["golden-gate", "paper", "midnight"] as const).map((wallpaper) => (
-          <button type="button" key={wallpaper} aria-label={`Set ${wallpaper} wallpaper`} aria-pressed={settings.wallpaper === wallpaper} className={`control-wallpaper-thumb wallpaper-choice--${wallpaper}${settings.wallpaper === wallpaper ? " is-current" : ""}`} onClick={() => onSettingsChange({ ...settings, wallpaper })} />
+          <button type="button" key={wallpaper} aria-label={`Set ${wallpaper === "golden-gate" ? "Golden Gate" : wallpaper === "paper" ? "Golden Gate Sunset" : "Golden Gate Night"} wallpaper`} aria-pressed={settings.wallpaper === wallpaper} className={`control-wallpaper-thumb wallpaper-choice--${wallpaper}${settings.wallpaper === wallpaper ? " is-current" : ""}`} onClick={() => onSettingsChange({ ...settings, wallpaper })} />
         ))}</div>
       </div>
       <button className="quick-open-settings" type="button" onClick={onLaunchSettings}><Settings size={15} /> Open System Settings <ChevronDown size={14} /></button>
@@ -378,20 +485,21 @@ export function MenuBar({
   return (
     <header className="mac-menu-bar" aria-label="Menu bar">
       <div className="mac-menu-left">
-        <button className="mac-system-menu" type="button" aria-label="Apple menu" aria-expanded={menu === "Apple"} onClick={() => { setPopover(null); setMenu((current) => current === "Apple" ? null : "Apple"); }}><Command size={17} /></button>
-        <button className="mac-active-app" type="button" onClick={() => setMenu((current) => current === currentApp ? null : currentApp)}>{currentApp}</button>
+        <button className={`mac-system-menu${menu === "Apple" ? " is-open" : ""}`} type="button" aria-label="Apple menu" aria-expanded={menu === "Apple"} onClick={() => { setPopover(null); setMenu((current) => current === "Apple" ? null : "Apple"); }}><AppleLogo /></button>
+        <button className={`mac-active-app${menu === currentApp ? " is-open" : ""}`} type="button" onClick={() => { setPopover(null); setMenu((current) => current === currentApp ? null : currentApp); }}>{currentApp}</button>
         {["File", "Edit", "View", "Window", "Help"].map((item) => (
           <button className={`mac-menu-item${menu === item ? " is-open" : ""}`} type="button" key={item} onClick={() => { setPopover(null); setMenu((current) => current === item ? null : item); }}>{item}</button>
         ))}
       </div>
       <div className="mac-menu-right">
+        <span className="mac-battery" aria-label="Battery"><BatteryFull size={15} /></span>
         <button type="button" aria-label="Wi-Fi" onClick={() => togglePopover("control")}><Wifi size={14} /></button>
         <button type="button" aria-label="Bluetooth" onClick={() => togglePopover("control")}><Bluetooth size={14} /></button>
         <button type="button" aria-label="Sound" onClick={() => togglePopover("control")}><Volume2 size={14} /></button>
-        <span className="mac-battery" aria-label="Battery"><BatteryFull size={15} /></span>
-        <button type="button" aria-label={`Open Notification Center${notifications.length ? ` (${notifications.length})` : ""}`} aria-expanded={popover === "notifications"} onClick={() => togglePopover("notifications")}><Bell size={14} /></button>
-        <button type="button" aria-label="Open Control Center" aria-expanded={popover === "control"} onClick={() => togglePopover("control")}><SlidersHorizontal size={14} /></button>
-        <button className="mac-clock" type="button" onClick={() => togglePopover("calendar")} aria-expanded={popover === "calendar"} aria-label={`Open calendar. ${clock}`}>{clock}</button>
+        <button type="button" aria-label="Spotlight Search" onClick={() => { setPopover(null); setMenu(null); onOpenSpotlight(); }}><Search size={13} /></button>
+        <button type="button" className={popover === "control" ? "is-open" : ""} aria-label="Open Control Center" aria-expanded={popover === "control"} onClick={() => togglePopover("control")}><ControlCenterIcon /></button>
+        <button type="button" className={popover === "notifications" ? "is-open" : ""} aria-label={`Open Notification Center${notifications.length ? ` (${notifications.length})` : ""}`} aria-expanded={popover === "notifications"} onClick={() => togglePopover("notifications")}><Bell size={14} /></button>
+        <button className={`mac-clock${popover === "calendar" ? " is-open" : ""}`} type="button" onClick={() => togglePopover("calendar")} aria-expanded={popover === "calendar"} aria-label={`Open calendar. ${clock}`}>{clock}</button>
       </div>
       {(popover || menu) && <button className="popover-dismiss" onClick={() => { setPopover(null); setMenu(null); }} aria-label="Close menu or popover" />}
       {menu && (
