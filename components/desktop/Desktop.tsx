@@ -2,12 +2,13 @@
 
 import { AnimatePresence } from "framer-motion";
 import dynamic from "next/dynamic";
-import { useCallback, useEffect, useRef, useState } from "react";
-import { AppIcon, APP_INFO, ApplicationDock, ApplicationLauncher, DesktopIcons, TopPanel } from "@/components/desktop/DesktopChrome";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { APP_INFO, ApplicationDock, ApplicationLauncher, DesktopIcons, MenuBar, Spotlight } from "@/components/desktop/DesktopChrome";
 import ApplicationWindow from "@/components/desktop/ApplicationWindow";
 import type {
   AppId,
   DesktopSettings,
+  DesktopNotification,
   DesktopWindowState,
 } from "@/components/desktop/types";
 
@@ -20,14 +21,20 @@ const GitHubApp = dynamic(() => import("@/components/desktop/apps/GitHubApp"), {
 const ResumeApp = dynamic(() => import("@/components/desktop/apps/ResumeApp"), { loading: () => <AppLoading /> });
 const SoftwareApp = dynamic(() => import("@/components/desktop/apps/SoftwareApp"), { loading: () => <AppLoading /> });
 const SettingsApp = dynamic(() => import("@/components/desktop/apps/SettingsApp"), { loading: () => <AppLoading /> });
+const MailApp = dynamic(() => import("@/components/desktop/apps/MailApp"), { loading: () => <AppLoading /> });
 const TrashApp = dynamic(() => import("@/components/desktop/apps/TrashApp"), { loading: () => <AppLoading /> });
 
 const STORAGE_KEY = "sanjay-desktop-settings";
 const DEFAULT_SETTINGS: DesktopSettings = {
-  theme: "light",
-  accent: "orange",
-  wallpaper: "aubergine",
+  theme: "system",
+  accent: "blue",
+  wallpaper: "golden-gate",
   dockVisible: true,
+  dockSize: "medium",
+  dockMagnification: true,
+  transparency: true,
+  notificationsEnabled: true,
+  focusMode: false,
   animations: true,
 };
 
@@ -40,7 +47,6 @@ function readSettings(): DesktopSettings {
   if (!raw) {
     return {
       ...DEFAULT_SETTINGS,
-      theme: window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light",
     };
   }
   let value: unknown;
@@ -51,12 +57,21 @@ function readSettings(): DesktopSettings {
     return DEFAULT_SETTINGS;
   }
   if (!value || typeof value !== "object") return DEFAULT_SETTINGS;
-  const saved = value as Partial<DesktopSettings>;
+  const saved = value as Omit<Partial<DesktopSettings>, "wallpaper"> & { wallpaper?: string };
   return {
-    theme: saved.theme === "dark" ? "dark" : "light",
-    accent: saved.accent === "purple" || saved.accent === "blue" ? saved.accent : "orange",
-    wallpaper: saved.wallpaper === "dusk" || saved.wallpaper === "paper" ? saved.wallpaper : "aubergine",
+    theme: saved.theme === "light" || saved.theme === "dark" ? saved.theme : "system",
+    accent: saved.accent === "orange" || saved.accent === "purple" ? saved.accent : "blue",
+    wallpaper: saved.wallpaper === "paper"
+      ? "paper"
+      : saved.wallpaper === "midnight" || saved.wallpaper === "aubergine"
+        ? "midnight"
+        : "golden-gate",
     dockVisible: saved.dockVisible !== false,
+    dockSize: saved.dockSize === "small" || saved.dockSize === "large" ? saved.dockSize : "medium",
+    dockMagnification: saved.dockMagnification !== false,
+    transparency: saved.transparency !== false,
+    notificationsEnabled: saved.notificationsEnabled !== false,
+    focusMode: saved.focusMode === true,
     animations: saved.animations !== false,
   };
 }
@@ -82,6 +97,7 @@ function DesktopAppContent({
     case "resume": return <ResumeApp />;
     case "software": return <SoftwareApp projectSlug={windowState.projectSlug} onLaunch={onLaunch} />;
     case "settings": return <SettingsApp settings={settings} onChange={onSettingsChange} />;
+    case "mail": return <MailApp />;
     case "trash": return <TrashApp />;
     default: return null;
   }
@@ -90,6 +106,8 @@ function DesktopAppContent({
 export default function Desktop() {
   const [settings, setSettings] = useState<DesktopSettings>(DEFAULT_SETTINGS);
   const [settingsLoaded, setSettingsLoaded] = useState(false);
+  const [systemTheme, setSystemTheme] = useState<"light" | "dark">("light");
+  const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
   const [windows, setWindows] = useState<DesktopWindowState[]>([{
     id: "home",
     x: 105,
@@ -99,17 +117,39 @@ export default function Desktop() {
     maximized: false,
     minimized: false,
   }]);
+  const [notifications, setNotifications] = useState<DesktopNotification[]>([]);
   const [activeId, setActiveId] = useState<AppId | null>("home");
+  const [minimizingWindowId, setMinimizingWindowId] = useState<AppId | null>(null);
   const [launcherOpen, setLauncherOpen] = useState(false);
+  const [spotlightOpen, setSpotlightOpen] = useState(false);
   const [recent, setRecent] = useState<AppId[]>(["home"]);
   const desktopRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     const frame = window.requestAnimationFrame(() => {
       setSettings(readSettings());
+      setSystemTheme(window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
       setSettingsLoaded(true);
     });
     return () => window.cancelAnimationFrame(frame);
+  }, []);
+
+  useEffect(() => {
+    const preference = window.matchMedia("(prefers-color-scheme: dark)");
+    const updateSystemTheme = (event: MediaQueryListEvent) => setSystemTheme(event.matches ? "dark" : "light");
+    preference.addEventListener("change", updateSystemTheme);
+    return () => preference.removeEventListener("change", updateSystemTheme);
+  }, []);
+
+  useEffect(() => {
+    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const updatePreference = (event: MediaQueryListEvent) => setPrefersReducedMotion(event.matches);
+    const frame = window.requestAnimationFrame(() => setPrefersReducedMotion(preference.matches));
+    preference.addEventListener("change", updatePreference);
+    return () => {
+      window.cancelAnimationFrame(frame);
+      preference.removeEventListener("change", updatePreference);
+    };
   }, []);
 
   useEffect(() => {
@@ -148,6 +188,7 @@ export default function Desktop() {
         resume: { width: 800, height: 650 },
         software: { width: 980, height: 630 },
         settings: { width: 700, height: 650 },
+        mail: { width: 640, height: 580 },
         trash: { width: 470, height: 350 },
       };
       const size = defaultSize[id];
@@ -170,12 +211,24 @@ export default function Desktop() {
     });
     setActiveId(id);
     setRecent((current) => [id, ...current.filter((item) => item !== id)].slice(0, 5));
+    setMinimizingWindowId(null);
+    if (settings.notificationsEnabled && !settings.focusMode) {
+      setNotifications((current) => [{
+        id: `${Date.now()}-${Math.random().toString(36).slice(2)}`,
+        appId: id,
+        title: APP_INFO[id].title,
+        message: "Application opened",
+        createdAt: new Date().toISOString(),
+      }, ...current].slice(0, 12));
+    }
     setLauncherOpen(false);
-  }, []);
+    setSpotlightOpen(false);
+  }, [settings.focusMode, settings.notificationsEnabled]);
 
   const dockAction = useCallback((id: AppId) => {
     const existing = windows.find((item) => item.id === id);
     if (existing && activeId === id && !existing.minimized) {
+      setMinimizingWindowId(id);
       setWindows((current) => current.map((item) => item.id === id ? { ...item, minimized: true } : item));
       const next = windows.filter((item) => item.id !== id && !item.minimized).at(-1);
       setActiveId(next?.id ?? null);
@@ -188,14 +241,20 @@ export default function Desktop() {
     setWindows((current) => current.map((item) => item.id === id ? { ...item, x, y } : item));
   }, []);
 
+  const changeWindowSize = useCallback((id: AppId, width: number, height: number) => {
+    setWindows((current) => current.map((item) => item.id === id ? { ...item, width, height } : item));
+  }, []);
+
   const closeApp = useCallback((id: AppId) => {
     setWindows((current) => current.filter((item) => item.id !== id));
+    setMinimizingWindowId(null);
     setActiveId((current) => current === id
       ? windows.filter((item) => item.id !== id && !item.minimized).at(-1)?.id ?? null
       : current);
   }, [windows]);
 
   const minimizeApp = useCallback((id: AppId) => {
+    setMinimizingWindowId(id);
     setWindows((current) => current.map((item) => item.id === id ? { ...item, minimized: true } : item));
     setActiveId((current) => current === id ? windows.filter((item) => item.id !== id && !item.minimized).at(-1)?.id ?? null : current);
   }, [windows]);
@@ -210,8 +269,13 @@ export default function Desktop() {
       const target = event.target as HTMLElement | null;
       const typing = target?.matches("input, textarea, select, [contenteditable=true]");
       if (event.key === "Escape") {
+        if (spotlightOpen) setSpotlightOpen(false);
+        else setLauncherOpen(false);
+      } else if ((event.metaKey || event.ctrlKey) && event.code === "Space") {
+        event.preventDefault();
         setLauncherOpen(false);
-      } else if (event.key === "Meta" && !typing) {
+        setSpotlightOpen((open) => !open);
+      } else if (event.key === "F4" && !typing) {
         event.preventDefault();
         setLauncherOpen((open) => !open);
       } else if ((event.ctrlKey || event.metaKey) && event.altKey && event.key.toLowerCase() === "t") {
@@ -226,16 +290,22 @@ export default function Desktop() {
         focusApp(visible[nextIndex].id);
       } else if ((event.ctrlKey || event.metaKey) && event.altKey && /^[1-9]$/.test(event.key)) {
         event.preventDefault();
-        const id = ["home", "files", "terminal", "firefox", "vscode", "github", "resume", "software", "settings"][Number(event.key) - 1] as AppId;
+        const id = ["home", "files", "terminal", "firefox", "vscode", "github", "resume", "software", "settings", "mail"][Number(event.key) - 1] as AppId;
         launchApp(id);
       }
     }
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [activeId, focusApp, launchApp, windows]);
+  }, [activeId, focusApp, launchApp, spotlightOpen, windows]);
 
   const activeWindow = windows.find((item) => item.id === activeId && !item.minimized);
   const currentApp = activeWindow ? APP_INFO[activeWindow.id].title : "Desktop";
+  const resolvedTheme = settings.theme === "system" ? systemTheme : settings.theme;
+  const animationsEnabled = settings.animations && !prefersReducedMotion;
+  const windowSettings = useMemo(
+    () => ({ ...settings, animations: animationsEnabled }),
+    [animationsEnabled, settings],
+  );
   const windowNames = windows.filter((item) => !item.minimized).map((item) => item.id);
 
   function updateSettings(next: DesktopSettings) {
@@ -244,34 +314,46 @@ export default function Desktop() {
 
   return (
     <div
-      className="ubuntu-desktop"
-      data-theme={settings.theme}
+      className="macos-desktop"
+      data-theme={resolvedTheme}
+      data-theme-preference={settings.theme}
       data-accent={settings.accent}
       data-wallpaper={settings.wallpaper}
       data-dock-visible={settings.dockVisible}
-      data-animations={settings.animations}
+      data-dock-size={settings.dockSize}
+      data-dock-magnification={settings.dockMagnification}
+      data-transparency={settings.transparency}
+      data-animations={animationsEnabled}
     >
-      <div className="desktop-wallpaper" aria-hidden="true"><div className="wallpaper-fold wallpaper-fold--one" /><div className="wallpaper-fold wallpaper-fold--two" /><div className="wallpaper-orbit" /></div>
+      <div className="desktop-wallpaper" aria-hidden="true" />
       <main className="desktop-workspace" ref={desktopRef}>
-        <TopPanel
+        <MenuBar
           currentApp={currentApp}
           onOpenLauncher={() => setLauncherOpen(true)}
+          onOpenSpotlight={() => setSpotlightOpen(true)}
+          notifications={notifications}
+          onClearNotifications={() => setNotifications([])}
           settings={settings}
           onSettingsChange={updateSettings}
           onLaunch={launchApp}
+          onCloseActive={() => { if (activeId) closeApp(activeId); }}
+          onMinimizeActive={() => { if (activeId) minimizeApp(activeId); }}
+          onMaximizeActive={() => { if (activeId) maximizeApp(activeId); }}
+          resolvedTheme={resolvedTheme}
         />
         <DesktopIcons onLaunch={launchApp} />
         <div className="window-layer" aria-label="Open applications">
-          <AnimatePresence mode="sync">
+          <AnimatePresence mode="sync" custom={minimizingWindowId}>
             {windows.map((windowState, index) => windowState.minimized ? null : (
               <ApplicationWindow
                 key={windowState.id}
                 windowState={windowState}
                 active={activeId === windowState.id}
                 zIndex={100 + index * 2 + (activeId === windowState.id ? 1 : 0)}
-                settings={settings}
+                settings={windowSettings}
                 onFocus={focusApp}
                 onMove={changeWindowPosition}
+                onResize={changeWindowSize}
                 onMinimize={minimizeApp}
                 onMaximize={maximizeApp}
                 onClose={closeApp}
@@ -294,7 +376,7 @@ export default function Desktop() {
           settings={settings}
           onOpenLauncher={() => setLauncherOpen(true)}
         />
-        <div className="desktop-watermark"><span>Personal portfolio</span><i>UBUNTU-INSPIRED · unofficialsanju</i></div>
+        <div className="desktop-watermark"><span>Personal portfolio</span><i>Independent portfolio · Sanjay Paswan</i></div>
       </main>
       <ApplicationLauncher
         key={launcherOpen ? "overview-open" : "overview-closed"}
@@ -303,6 +385,7 @@ export default function Desktop() {
         onClose={() => setLauncherOpen(false)}
         onLaunch={launchApp}
       />
+      <Spotlight key={spotlightOpen ? "spotlight-open" : "spotlight-closed"} open={spotlightOpen} onClose={() => setSpotlightOpen(false)} onLaunch={launchApp} />
       <div className="sr-only" aria-live="polite">{windowNames.length} applications open</div>
     </div>
   );

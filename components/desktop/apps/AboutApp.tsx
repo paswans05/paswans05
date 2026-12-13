@@ -90,7 +90,7 @@ export default function AboutApp({ onLaunch }: DesktopAppProps) {
         <span>TOOLKIT</span>
         {highlightSkills.map((skill) => <span className="home-skill" key={skill}>{skill}</span>)}
       </div>
-      <p className="not-official-note">A personal portfolio with an Ubuntu-inspired desktop interface. Not an official Ubuntu product.</p>
+      <p className="not-official-note">An independent portfolio presented as a desktop-inspired experience.</p>
     </div>
   );
 }

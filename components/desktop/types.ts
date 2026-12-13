@@ -10,14 +10,28 @@ export type AppId =
   | "resume"
   | "software"
   | "settings"
+  | "mail"
   | "trash";
 
 export type DesktopSettings = {
-  theme: "light" | "dark";
+  theme: "system" | "light" | "dark";
   accent: "orange" | "purple" | "blue";
-  wallpaper: "aubergine" | "dusk" | "paper";
+  wallpaper: "golden-gate" | "midnight" | "paper";
   dockVisible: boolean;
+  dockSize: "small" | "medium" | "large";
+  dockMagnification: boolean;
+  transparency: boolean;
+  notificationsEnabled: boolean;
+  focusMode: boolean;
   animations: boolean;
+};
+
+export type DesktopNotification = {
+  id: string;
+  appId: AppId;
+  title: string;
+  message: string;
+  createdAt: string;
 };
 
 export type DesktopWindowState = {

@@ -66,13 +66,13 @@ export default function TerminalApp() {
   return (
     <div className="terminal-app" onClick={() => inputRef.current?.focus()}>
       <div className="terminal-welcome">
-        <p className="terminal-ascii">  _   _ _   _ _   _<br /> | | | | | | | | | |<br /> | |_| | |_| | |_| |<br /> |_____|_____|_____|</p>
-        <p>Ubuntu-inspired portfolio terminal <span>·</span> type <b>help</b> to explore</p>
+        <p className="terminal-ascii">Sanjay Paswan <span>·</span> Software Engineer</p>
+        <p>Portfolio command line <span>·</span> type <b>help</b> to explore</p>
       </div>
       <div className="terminal-output" ref={outputRef} aria-live="polite">
         {entries.map((entry, index) => (
           <div className="terminal-entry" key={`${index}-${entry.command}`}>
-            <p className="terminal-command"><span>sanjay@portfolio</span>:<i>~</i>$ {entry.command}</p>
+            <p className="terminal-command"><span>sanjay@MacBook-Pro</span> <i>~</i> % {entry.command}</p>
             {entry.command === "resume" ? (
               <p className="terminal-result"><a href="/assets/resume.pdf" target="_blank" rel="noreferrer">Download résumé PDF ↗</a></p>
             ) : (
@@ -82,7 +82,7 @@ export default function TerminalApp() {
         ))}
       </div>
       <form className="terminal-input-row" onSubmit={runCommand}>
-        <label htmlFor="terminal-command"><span>sanjay@portfolio</span>:<i>~</i>$</label>
+        <label htmlFor="terminal-command"><span>sanjay@MacBook-Pro</span> <i>~</i> %</label>
         <input id="terminal-command" ref={inputRef} value={input} onChange={(event) => setInput(event.target.value)} onKeyDown={navigateHistory} autoComplete="off" spellCheck={false} aria-label="Enter terminal command" />
         <span className="terminal-cursor" aria-hidden="true" />
       </form>

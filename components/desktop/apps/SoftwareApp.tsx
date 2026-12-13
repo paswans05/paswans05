@@ -26,10 +26,10 @@ export default function SoftwareApp({ projectSlug }: ProjectAppProps) {
   return (
     <div className="software-app app-content">
       <aside className="software-sidebar">
-        <div className="software-brand"><ShoppingBag size={18} /><span>Portfolio Store</span></div>
+        <div className="software-brand"><ShoppingBag size={18} /><span>Projects</span></div>
         <span className="sidebar-heading">CATEGORIES</span>
         {filters.map((item) => <button key={item} className={filter === item ? "software-filter is-current" : "software-filter"} onClick={() => setFilter(item)}>{item}</button>)}
-        <div className="software-sidebar-note"><span className="yaru-mark">●</span><p>A personal project catalogue.<br />No affiliation with Ubuntu Software.</p></div>
+        <div className="software-sidebar-note"><span className="project-mark-dot">●</span><p>A personal project catalogue.<br />Independent work by Sanjay Paswan.</p></div>
       </aside>
       <div className="software-main">
         <div className="software-toolbar"><span>Explore projects</span><label><Search size={14} /><input placeholder="Search projects" aria-label="Search projects" onChange={(event) => {
