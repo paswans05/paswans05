@@ -73,7 +73,7 @@ function DesktopAppContent({
   onSettingsChange: (settings: DesktopSettings) => void;
 }) {
   switch (windowState.id) {
-    case "home": return <AboutApp />;
+    case "home": return <AboutApp onLaunch={onLaunch} />;
     case "files": return <FilesApp onLaunch={onLaunch} />;
     case "terminal": return <TerminalApp />;
     case "firefox": return <FirefoxApp />;
